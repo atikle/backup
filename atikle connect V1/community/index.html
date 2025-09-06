@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <!-- <meta name="description" content="This is description"> -->
+    <meta name="keyword" content="atikleconnectrecordings, atikle connect recordings, financial webinar recordings, atikle financial webinar recordings">
+
+    <!-- Roboto @ Google Fonts -->
+    <!-- font-family: "Roboto", sans-serif; -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- Poppins @ Google Fonts -->
+    <!-- font-family: 'Poppins', sans-serif; -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <!-- Fredoka @ Google Fonts -->
+    <!-- font-family: 'Fredoka', sans-serif; -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka&display=swap" rel="stylesheet">
+
+    <!-- Ununtu @ Google Fonts -->
+    <!-- font-family: 'Ubuntu', sans-serif; -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu&display=swap" rel="stylesheet">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-75KEQGM2PS"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-75KEQGM2PS');
+    </script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://atikle.github.io/connect/framework/universal/script.js"></script>
+    
+    <script>
+        $(function () {
+            $("#header-placeholder").load("https://atikle.github.io/connect/framework/header.html");
+        });
+    </script>
+    <script>
+        $(function () {
+            $("#navbar-placeholder").load("https://atikle.github.io/connect/framework/navbar.html");
+        });
+    </script>
+
+    <script src="https://atikle.github.io/connect/data/users.js"></script>
+    <script src="https://atikle.github.io/connect/data/admin.js"></script>
+
+    <link rel="stylesheet" href="https://atikle.github.io/framework/universal/brand.css">
+    <link rel="stylesheet" href="https://atikle.github.io/connect/connect.css">
+
+    <title>Community | atikle connect</title>
+    <link rel="icon" href="https://atikle.github.io/resource/atikle_connect/atikle_connect-icon-transparent.png" type="image/x-icon">
+
+    <style>
+        .designation-category {
+            padding: 10px 0px 0px 20px;
+            text-decoration: underline;
+            text-decoration-color: crimson;
+            text-underline-offset: 5px;
+            text-decoration-thickness: 3px;
+        }
+        #profiles-container, #admin-container {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 30px;
+            width: 98%;
+            margin-top: 0px;
+            margin-left: 1%;
+            margin-right: 1%;
+        }
+
+        .profile-card {
+            width: auto;
+            border-radius: 12px;
+            box-shadow: var(--shadow-1);
+            padding: 20px;
+            text-align: center;
+            text-decoration: none;
+            background-color: var(--background-4);
+            color: inherit;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+            & .avatar {
+            border-radius: 20px;
+            border: 3px solid var(--background-4);
+            }
+        }
+
+        .profile-card .avatar {
+            width: 10vw;
+            height: 10vw;
+            min-width: 80px;
+            min-height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid transparent;
+            transition-duration: 0.3s;
+        }
+        
+        .profile-card .name {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin: 0 0 5px 0;
+            color: var(--text-color-1);
+        }
+
+        .profile-card .username {
+            font-size: 0.9em;
+            color: var(--text-color-2);
+            /* color: #657786; */
+            margin: 0;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <div id="navbar-placeholder"></div>
+
+    <div class="main-content">
+
+        <h1 class="section-heading">Community</h1>
+
+        <div class="scroolable-content">
+            <div id="profiles-container"></div>
+            <!-- <div id="admin-container"></div> -->
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('profiles-container');
+
+            // The 'users' object is now available because we loaded users.js
+            if (typeof users !== 'undefined') {
+
+                // Loop through each user in the users object
+                Object.values(users).forEach(user => {
+                    // Create the HTML for one profile card using a template literal
+                    const profileCardHTML = `
+                        <a href="${user.ConnectProfileUrl}" class="profile-card">
+                            <img src="${user.avatarUrl}" alt="${user.name}'s avatar" class="avatar">
+                            <h3 class="name">${user.name}</h3>
+                            <p class="username">${user.username}</p>
+                        </a>
+                    `;
+
+                    // Add the new card's HTML to the container
+                    container.innerHTML += profileCardHTML;
+                });
+            } else {
+                container.innerHTML = "<p>Error: Could not load user data.</p>";
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('admin-container');
+
+            // The 'users' object is now available because we loaded users.js
+            if (typeof admin !== 'undefined') {
+
+                // Loop through each user in the users object
+                Object.values(admin).forEach(admin => {
+                    // Create the HTML for one profile card using a template literal
+                    const profileCardHTML = `
+                        <a href="${admin.ConnectProfileUrl}" class="profile-card">
+                            <img src="${admin.avatarUrl}" alt="${admin.name}'s avatar" class="avatar">
+                            <h3 class="name">${admin.name}</h3>
+                            <p class="username">${admin.username}</p>
+                        </a>
+                        
+                    `;
+
+                    // Add the new card's HTML to the container
+                    container.innerHTML += profileCardHTML;
+                });
+            } else {
+                container.innerHTML = "<p>Error: Could not load admin data.</p>";
+            }
+        });
+    </script>
+
+    <script src="https://atikle.github.io/connect/framework/universal/theme.js"></script>
+
+</body>
+
+</html>
